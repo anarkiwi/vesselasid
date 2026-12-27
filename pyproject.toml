@@ -1,0 +1,6 @@
+[tool.pysayme]
+roots = ["."]
+requirements = "requirements.txt"
+strict-roots = true
+strict-reasons = true
+vectorize = true

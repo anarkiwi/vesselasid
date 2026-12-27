@@ -23,6 +23,13 @@ jobs:
           # https://github.com/actions/runner-images/issues/8295
           # sudo modprobe snd-dummy
           pip3 install --user .
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('pyproject.toml', 'requirements.txt', 'test-requirements.txt') }}
+          restore-keys: pysayme-${{ runner.os }}-${{ matrix.python-version }}-
+      - name: pysayme
+        run: pysayme check --behaviour
       - name: Run unit tests
         run: |
           pytest tests

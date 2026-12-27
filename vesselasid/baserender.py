@@ -86,13 +86,15 @@ class VicIIDoubleBuffer:
             (VICII_BASE + VICII_CTRL2, self.default_ctrl2 + x),
         )
 
+    def load_reg(self, reg, val):
+        self.asid.addr(VICII_BASE + reg)
+        self.asid.load([val])
+
     def set_x(self, x):
-        self.asid.addr(VICII_BASE + VICII_CTRL2)
-        self.asid.load([self.default_ctrl2 + x])
+        self.load_reg(VICII_CTRL2, self.default_ctrl2 + x)
 
     def set_y(self, y):
-        self.asid.addr(VICII_BASE + VICII_CTRL1)
-        self.asid.load([self.default_ctrl1 + y])
+        self.load_reg(VICII_CTRL1, self.default_ctrl1 + y)
 
     def vic_1k_addr(self, addr):
         return int((addr % (16 * 0x400)) / 0x400)
